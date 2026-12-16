@@ -13,6 +13,7 @@ export default defineConfig(
 		'package.json',
 		'package-lock.json',
 		'tsconfig.json',
+		'test-vault',
 	]),
 	{
 		languageOptions: {
@@ -29,4 +30,20 @@ export default defineConfig(
 		},
 	},
 	...obsidianmd.configs.recommended,
+	{
+		// Tests run in Node, and their made-up notes are plain objects cast to TFile.
+		files: ['test/**/*.ts'],
+		languageOptions: {
+			globals: {
+				...globals.node,
+			},
+		},
+		rules: {
+			'obsidianmd/no-nodejs-modules': 'off',
+			'@typescript-eslint/no-restricted-imports': 'off',
+			'import/no-extraneous-dependencies': 'off',
+			'obsidianmd/no-tfile-tfolder-cast': 'off',
+			'@typescript-eslint/no-floating-promises': 'off',
+		},
+	},
 );
