@@ -1,7 +1,5 @@
 {
 	"compilerOptions": {
-		"inlineSourceMap": true,
-		"inlineSources": true,
 		"module": "ESNext",
 		"target": "ES2021",
 		"strict": true,
@@ -13,7 +11,6 @@
 		"verbatimModuleSyntax": true,
 		"erasableSyntaxOnly": true,
 		"skipLibCheck": true,
-		"forceConsistentCasingInFileNames": true,
 		"allowSyntheticDefaultImports": true,
 		"lib": ["ES2021", "DOM"]
 	},
