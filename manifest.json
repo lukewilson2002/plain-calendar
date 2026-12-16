@@ -1,0 +1,10 @@
+{
+	"id": "plain-calendar",
+	"name": "Plain Calendar",
+	"version": "1.0.0",
+	"minAppVersion": "1.13.0",
+	"description": "Browse daily notes and other notes by date in year, month, week and day views, with a calendar layout for Bases.",
+	"author": "Luke Wilson",
+	"authorUrl": "https://github.com/lukewilson2002",
+	"isDesktopOnly": false
+}
