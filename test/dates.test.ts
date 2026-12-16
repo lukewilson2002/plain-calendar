@@ -77,8 +77,10 @@ test('period titles', () => {
 	assert.equal(periodTitle(day, 'year', 0), '2026');
 	assert.equal(periodTitle(day, 'month', 0), 'December 2026');
 	assert.equal(periodTitle(day, 'week', 0), 'Dec 13 – Dec 19, 2026');
+	assert.equal(periodTitle(day, 'week', 0, true), 'Dec 13 – Dec 19');
 	assert.equal(periodTitle(moment([2026, 11, 31]), 'week', 1), 'Dec 28, 2026 – Jan 3, 2027');
 	assert.equal(periodTitle(day, 'day', 0), 'Wednesday, December 16, 2026');
+	assert.equal(periodTitle(day, 'day', 0, true), 'Wed, Dec 16, 2026');
 });
 
 test('day keys use the same digits in every language', () => {

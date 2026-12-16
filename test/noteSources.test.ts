@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { TFile } from 'obsidian';
 import { parseDailyNoteSettings } from '../src/dailyNotes';
-import { DayParser, buildDayItems, datedTagDay } from '../src/noteSources';
+import { DayParser, buildDayItems, datedTagDay, findMention } from '../src/noteSources';
 import type { NoteRecord, ShowChoices } from '../src/noteSources';
 
 const parser = new DayParser(parseDailyNoteSettings(null));
@@ -84,4 +84,20 @@ test('dated tags', () => {
 	assert.equal(datedTagDay('#journal/12026/12/16'), null);
 	assert.equal(datedTagDay('#journal/2026/12/16/extra'), null);
 	assert.equal(datedTagDay('#journal/2026-12-16'), null);
+});
+
+test('findMention returns the first link or tag in the text that names the day', () => {
+	const at = (start: number, end: number) => ({
+		start: { line: 0, col: start, offset: start }, end: { line: 0, col: end, offset: end },
+	});
+	const link = (link: string, displayText: string, start: number) =>
+		({ link, displayText, original: `[[${link}]]`, position: at(start, start + 10) });
+	const cache = {
+		links: [link('Other', 'Other', 0), link('2026-12-16#Evening', 'that evening', 50), link('Today', 'Today', 80)],
+		tags: [{ tag: '#journal/2026/12/16', position: at(70, 89) }],
+	};
+	const resolve = (path: string) => path === 'Today' ? '2026-12-17.md' : null;
+	assert.deepEqual(findMention(cache, '2026-12-16', parser, resolve), { start: 50, end: 60, text: 'that evening' });
+	assert.deepEqual(findMention(cache, '2026-12-17', parser, resolve), { start: 80, end: 90, text: 'Today' });
+	assert.equal(findMention(cache, '2026-12-18', parser, resolve), null);
 });

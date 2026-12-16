@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { moment } from 'obsidian';
 import {
-	dailyNoteDay, dailyNotePath, fillTemplate, linkedDay, parentFolders, parseDailyNoteSettings, parseTemplateFormats,
+	dailyNoteDay, dailyNotePath, fillTemplate, linkedDay, parentFolders, parseDailyNoteSettings, parseTemplateFormats, stripFrontmatter,
 } from '../src/dailyNotes';
 
 const flat = parseDailyNoteSettings('{"folder":"","format":"YYYY-MM-DD","template":"Daily Note Template"}');
@@ -60,4 +60,10 @@ test('plain {{date}} and {{time}} use the Templates plugin\'s formats', () => {
 test('parent folders', () => {
 	assert.deepEqual(parentFolders('Journal/2026/01/2026-01-05.md'), ['Journal', 'Journal/2026', 'Journal/2026/01']);
 	assert.deepEqual(parentFolders('2026-01-05.md'), []);
+});
+
+test('frontmatter is removed', () => {
+	assert.equal(stripFrontmatter('---\ntags: journal/2026/12/16\n---\nBody'), 'Body');
+	assert.equal(stripFrontmatter('---\n---\nMorning\n\n---\nEvening'), 'Morning\n\n---\nEvening');
+	assert.equal(stripFrontmatter('No frontmatter\n---\n'), 'No frontmatter\n---\n');
 });

@@ -1,5 +1,6 @@
 import { getAllTags, moment } from 'obsidian';
-import type { App, TFile } from 'obsidian';
+import type { App, CachedMetadata, TFile } from 'obsidian';
+import type { Mention } from './calendar/excerpt';
 import { dayKey, dayKeyOfTime } from './dates';
 import { dailyNoteDay, linkedDay } from './dailyNotes';
 import type { DailyNoteSettings } from './dailyNotes';
@@ -12,7 +13,7 @@ export interface CalendarItem {
 	time?: number;
 	/** Extra lines shown under the title. */
 	properties?: string[];
-	/** If true, the note is listed first; Day view shows its body in full and Month shows its first line. */
+	/** If true, the note is listed first; Day view shows its body. */
 	isDailyNote?: boolean;
 }
 
@@ -110,6 +111,28 @@ function mentionedDays(note: NoteRecord, parser: DayParser, ownDay: string | nul
 	for (const path of note.links) add(parser.dailyNote(path));
 	for (const link of note.unresolvedLinks) add(parser.link(link));
 	return days;
+}
+
+/**
+ * Finds the first link or tag in a note's text that names the day.
+ * Returns null if only the note's properties name it, since they aren't part of the text.
+ * `resolve` returns the path of the note a link points to, or null if it doesn't exist.
+ */
+export function findMention(
+	cache: Pick<CachedMetadata, 'links' | 'embeds' | 'tags'>, day: string, parser: DayParser,
+	resolve: (link: string) => string | null,
+): Mention | null {
+	const mentions: Mention[] = [];
+	for (const { link, displayText, position } of [...cache.links ?? [], ...cache.embeds ?? []]) {
+		const linkpath = link.replace(/#.*$/, '');
+		const path = resolve(linkpath);
+		if ((path ? parser.dailyNote(path) : parser.link(linkpath)) !== day) continue;
+		mentions.push({ start: position.start.offset, end: position.end.offset, text: displayText || link });
+	}
+	for (const { tag, position } of cache.tags ?? []) {
+		if (parser.tag(tag) === day) mentions.push({ start: position.start.offset, end: position.end.offset, text: tag });
+	}
+	return mentions.sort((a, b) => a.start - b.start)[0] ?? null;
 }
 
 const collator = new Intl.Collator();

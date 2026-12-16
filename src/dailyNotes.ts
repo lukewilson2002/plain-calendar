@@ -134,3 +134,9 @@ function findTemplate(app: App, template: string): TFile | null {
 	const path = normalizePath(template.endsWith('.md') ? template : `${template}.md`);
 	return app.vault.getFileByPath(path) ?? app.metadataCache.getFirstLinkpathDest(template, '');
 }
+
+/** Removes a leading `---` frontmatter block. */
+export function stripFrontmatter(markdown: string): string {
+	const match = /^---\r?\n(?:[\s\S]*?\r?\n)??---[ \t]*(?:\r?\n|$)/.exec(markdown);
+	return match ? markdown.slice(match[0].length) : markdown;
+}

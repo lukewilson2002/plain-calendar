@@ -12,3 +12,6 @@ export function normalizePath(path: string): string {
 export function getAllTags(): string[] | null {
 	return null;
 }
+
+/** Lets `settings.ts` load. Tests don't open the settings tab. */
+export class PluginSettingTab {}

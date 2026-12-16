@@ -42,26 +42,28 @@ export function monthWeeks(year: number, month: number, firstDay: number): Momen
 	return weeks;
 }
 
-/** Short weekday names in display order, such as "Mon" to "Sun". */
-export function weekdayNames(firstDay: number): string[] {
-	return weekDays(moment(), firstDay).map((day) => day.format('ddd'));
+/** Weekday names in display order, such as "Mon" to "Sun" for the format `ddd`. */
+export function weekdayNames(firstDay: number, format = 'ddd'): string[] {
+	return weekDays(moment(), firstDay).map((day) => day.format(format));
 }
 
 export function stepDate(date: Moment, view: ViewMode, amount: number): Moment {
 	return date.clone().add(amount, view);
 }
 
-export function periodTitle(date: Moment, view: ViewMode, firstDay: number): string {
+/** If `short` is true, Day is abbreviated, such as "Wed, Dec 16, 2026", and Week leaves out the year. */
+export function periodTitle(date: Moment, view: ViewMode, firstDay: number, short = false): string {
 	switch (view) {
 		case 'year':
 			return date.format('YYYY');
 		case 'month':
 			return date.format('MMMM YYYY');
 		case 'day':
-			return date.format('dddd, LL');
+			return date.format(short ? 'ddd, ll' : 'dddd, LL');
 		case 'week': {
 			const start = startOfWeek(date, firstDay);
 			const end = start.clone().add(6, 'days');
+			if (short) return `${start.format('MMM D')} – ${end.format('MMM D')}`;
 			return start.year() === end.year()
 				? `${start.format('MMM D')} – ${end.format('ll')}`
 				: `${start.format('ll')} – ${end.format('ll')}`;

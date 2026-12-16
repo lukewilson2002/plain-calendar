@@ -1,0 +1,622 @@
+/* Plain Calendar. Colors and sizes come from Obsidian's theme variables only. */
+
+.plain-calendar-view.view-content {
+	padding: 0;
+}
+
+/* The outer element is the size container, so the layout follows the calendar's own width, not the screen's. */
+.plain-calendar {
+	container: plain-calendar / inline-size;
+	height: 100%;
+}
+
+.plain-calendar .pc-inner {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.plain-calendar .pc-plain {
+	background: none;
+	border: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	height: auto;
+	padding: 0;
+	cursor: var(--cursor);
+	text-align: start;
+}
+
+.plain-calendar .pc-plain:hover {
+	background: none;
+	color: var(--text-normal);
+}
+
+.plain-calendar .pc-plain:focus-visible {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+	border-radius: var(--radius-s);
+}
+
+/* Toolbar */
+
+.plain-calendar .pc-toolbar {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-4-3) var(--size-4-4) var(--size-4-2);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Wide: one row of title, views, Previous / Today / Next, then Show. Narrow: the two rows as built. */
+.plain-calendar .pc-toolbar-row {
+	display: contents;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.plain-calendar .pc-views {
+	order: 1;
+}
+
+.plain-calendar .pc-nav {
+	order: 2;
+}
+
+.plain-calendar .pc-toolbar-extras {
+	order: 3;
+}
+
+.plain-calendar .pc-title-short {
+	display: none;
+}
+
+.plain-calendar .pc-title {
+	flex: 1;
+	min-width: 0;
+	font-size: var(--font-ui-larger);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.plain-calendar .pc-nav {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-1);
+}
+
+.plain-calendar .pc-today,
+.plain-calendar .pc-view-button,
+.plain-calendar .pc-show-button {
+	padding: var(--size-2-2) var(--size-4-2);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+.plain-calendar .pc-today:hover,
+.plain-calendar .pc-view-button:hover,
+.plain-calendar .pc-show-button:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.plain-calendar .pc-views {
+	display: flex;
+	gap: var(--size-2-1);
+}
+
+.plain-calendar .pc-view-button[aria-pressed='true'] {
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+	background-color: var(--background-modifier-hover);
+}
+
+/* Show menu */
+
+.plain-calendar .pc-show {
+	position: relative;
+}
+
+.plain-calendar .pc-show-button {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-1);
+}
+
+.plain-calendar .pc-show-chevron {
+	display: flex;
+}
+
+.plain-calendar .pc-show-chevron svg {
+	width: var(--icon-xs);
+	height: var(--icon-xs);
+}
+
+.plain-calendar .pc-show-menu {
+	display: none;
+	position: absolute;
+	top: calc(100% + var(--size-2-2));
+	right: 0;
+	z-index: var(--layer-popover);
+	min-width: 13rem;
+	padding: var(--size-4-2) var(--size-4-3);
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	box-shadow: var(--shadow-s);
+	font-size: var(--font-ui-small);
+}
+
+.plain-calendar .pc-show.is-open .pc-show-menu {
+	display: block;
+}
+
+.plain-calendar .pc-show-option {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-2-2) 0;
+	color: var(--text-normal);
+}
+
+.plain-calendar .pc-show-by {
+	padding-inline-start: var(--size-4-6);
+}
+
+.plain-calendar .pc-show-by.is-disabled .pc-show-option {
+	color: var(--text-faint);
+}
+
+/* Body */
+
+.plain-calendar .pc-notice {
+	padding: var(--size-4-2) var(--size-4-4);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.plain-calendar .pc-notice:empty {
+	display: none;
+}
+
+.plain-calendar .pc-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	scroll-padding-top: var(--size-4-3);
+	/* On phones, Obsidian's navigation bar floats over the bottom of the view. */
+	scroll-padding-bottom: var(--view-bottom-spacing, 0px);
+	padding: var(--size-4-3) var(--size-4-4) calc(var(--size-4-8) + var(--view-bottom-spacing, 0px));
+}
+
+.plain-calendar .pc-empty {
+	color: var(--text-faint);
+	font-size: var(--font-ui-small);
+}
+
+
+/* Note lists */
+
+.plain-calendar .pc-note {
+	display: block;
+	border-radius: 0;
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--text-normal);
+}
+
+.plain-calendar .pc-note:hover {
+	color: var(--text-accent);
+}
+
+.plain-calendar .pc-items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+}
+
+.plain-calendar .pc-items .pc-note {
+	font-weight: var(--font-medium);
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.plain-calendar .pc-item-property {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* Month */
+
+.plain-calendar .pc-weekdays,
+.plain-calendar .pc-month-grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.plain-calendar .pc-weekdays {
+	padding-bottom: var(--size-2-3);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-align: end;
+}
+
+.plain-calendar .pc-weekdays > div {
+	padding-inline-end: var(--size-4-2);
+}
+
+.plain-calendar .pc-month-grid {
+	border-top: 1px solid var(--background-modifier-border);
+	border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+.plain-calendar .pc-month-cell {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-1);
+	min-width: 0;
+	min-height: 6.5rem;
+	padding: var(--size-2-2) var(--size-4-2) var(--size-4-2);
+	border-bottom: 1px solid var(--background-modifier-border);
+	border-inline-end: 1px solid var(--background-modifier-border);
+	font-size: var(--font-ui-smaller);
+}
+
+.plain-calendar .pc-month-cell.is-outside .pc-day-number,
+.plain-calendar .pc-month-cell.is-outside .pc-cell-number {
+	color: var(--text-faint);
+}
+
+.plain-calendar .pc-day-number {
+	align-self: flex-end;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+.plain-calendar .pc-cell-items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-1);
+	min-width: 0;
+}
+
+.plain-calendar .pc-more {
+	align-self: flex-start;
+	color: var(--text-faint);
+}
+
+.plain-calendar .pc-cell-select,
+.plain-calendar .pc-month-selected {
+	display: none;
+}
+
+/* Week */
+
+.plain-calendar .pc-week {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	min-height: 100%;
+}
+
+.plain-calendar .pc-week-day {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+	min-width: 0;
+	padding: 0 var(--size-4-2) var(--size-4-4);
+	border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+.plain-calendar .pc-week-day:first-child {
+	border-inline-start: none;
+}
+
+.plain-calendar .pc-week-header {
+	display: flex;
+	justify-content: flex-start;
+	align-items: baseline;
+	border-radius: 0;
+	gap: var(--size-4-1);
+	padding-bottom: var(--size-2-3);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.plain-calendar .pc-week-weekday {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.plain-calendar .pc-week-number {
+	color: var(--text-normal);
+	font-size: var(--font-ui-large);
+}
+
+/* Day */
+
+.plain-calendar .pc-day {
+	max-width: var(--file-line-width);
+	margin: 0 auto;
+}
+
+.plain-calendar .pc-day-note-title .pc-note {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.plain-calendar .pc-day-note {
+	margin-bottom: var(--size-4-4);
+	padding-bottom: var(--size-4-4);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.plain-calendar .pc-day-note:last-child {
+	border-bottom: none;
+}
+
+.plain-calendar .pc-day-note input[type="checkbox"] {
+	cursor: default;
+}
+
+/* A table ignores overflow unless it is a block. */
+.plain-calendar .pc-day-note table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.plain-calendar .pc-day-note-clip.is-collapsed {
+	max-height: calc(5em * var(--line-height-normal));
+	overflow: hidden;
+}
+
+.plain-calendar .pc-day-note-clip.is-cut {
+	mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.plain-calendar .pc-day-note-toggle {
+	margin-top: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.plain-calendar .pc-day-note-toggle:hover {
+	color: var(--text-normal);
+}
+
+.plain-calendar .pc-excerpt {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	margin-top: var(--size-2-1);
+	color: var(--text-muted);
+	cursor: pointer;
+	font-size: var(--font-ui-small);
+	overflow-wrap: anywhere;
+}
+
+.plain-calendar .pc-excerpt mark {
+	/* The second name is the one older versions of Obsidian use. */
+	background-color: var(--highlight-background, var(--text-highlight-bg));
+	color: var(--text-normal);
+}
+
+.plain-calendar .pc-day-action {
+	margin-bottom: var(--size-4-4);
+}
+
+/* Year */
+
+.plain-calendar .pc-year {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	gap: var(--size-4-6) var(--size-4-8);
+}
+
+.plain-calendar .pc-year-month-name {
+	margin-bottom: var(--size-2-3);
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+.plain-calendar .pc-year-month.is-current .pc-year-month-name {
+	color: var(--text-accent);
+}
+
+.plain-calendar .pc-year-grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	font-size: var(--font-ui-smaller);
+	text-align: center;
+}
+
+.plain-calendar .pc-year-weekday {
+	padding-bottom: var(--size-2-1);
+	color: var(--text-faint);
+}
+
+.plain-calendar .pc-year-day {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	padding: var(--size-2-1) 0;
+	color: var(--text-muted);
+}
+
+.plain-calendar .pc-year-day.has-notes {
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+/*
+ * Fits two rows of three dots. A second row starts at the left.
+ * The element is only as wide as its dots, so a single row is still centered under the number.
+ */
+.plain-calendar .pc-dots {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 2px;
+	max-width: 16px;
+	height: 10px;
+}
+
+.plain-calendar .pc-dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: var(--text-muted);
+}
+
+/* Today goes after the other day styles so it wins over them. */
+.plain-calendar .pc-day-number.is-today,
+.plain-calendar .pc-cell-select.is-today .pc-cell-number,
+.plain-calendar .pc-week-header.is-today .pc-week-number,
+.plain-calendar .pc-year-day.is-today {
+	color: var(--text-accent);
+	font-weight: var(--font-bold);
+}
+
+/* Narrow: a phone, or the calendar in a sidebar. */
+
+@container plain-calendar (max-width: 640px) {
+	.plain-calendar .pc-toolbar,
+	.plain-calendar .pc-body {
+		padding-inline: var(--size-4-3);
+	}
+
+	.plain-calendar .pc-toolbar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.plain-calendar .pc-toolbar-row {
+		display: flex;
+	}
+
+	.plain-calendar .pc-views {
+		flex: 1;
+	}
+
+	.plain-calendar .pc-title-long {
+		display: none;
+	}
+
+	.plain-calendar .pc-title-short {
+		display: inline;
+	}
+
+	.plain-calendar .pc-weekdays {
+		text-align: center;
+	}
+
+	.plain-calendar .pc-weekdays > div {
+		padding: 0;
+	}
+
+	.plain-calendar .pc-month-grid,
+	.plain-calendar .pc-month-cell {
+		border: none;
+	}
+
+	.plain-calendar .pc-month-cell {
+		min-height: 0;
+		padding: 0;
+	}
+
+	.plain-calendar .pc-day-number,
+	.plain-calendar .pc-cell-items {
+		display: none;
+	}
+
+	.plain-calendar .pc-cell-select {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--size-2-1);
+		min-height: 44px;
+	}
+
+	.plain-calendar .pc-cell-number {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2em;
+		height: 2em;
+		border-radius: 50%;
+		color: var(--text-normal);
+		font-size: var(--font-ui-small);
+	}
+
+	.plain-calendar .pc-cell-select[aria-pressed='true'] .pc-cell-number {
+		background-color: var(--background-modifier-hover);
+		font-weight: var(--font-semibold);
+	}
+
+	.plain-calendar .pc-month-selected {
+		display: flex;
+		flex-direction: column;
+		gap: var(--size-4-3);
+		margin-top: var(--size-4-3);
+		padding-top: var(--size-4-3);
+		border-top: 1px solid var(--background-modifier-border);
+	}
+
+	.plain-calendar .pc-selected-heading {
+		justify-content: flex-start;
+		color: var(--text-muted);
+		font-size: var(--font-ui-small);
+		font-weight: var(--font-semibold);
+	}
+
+	.plain-calendar .pc-week {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--size-4-4);
+	}
+
+	.plain-calendar .pc-week-day {
+		padding: 0 0 var(--size-4-6);
+		border: none;
+	}
+
+	.plain-calendar .pc-year {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--size-4-4);
+	}
+}
+
+/* Touch targets on phones. */
+
+.is-phone .plain-calendar .pc-icon-button,
+.is-phone .plain-calendar .pc-today,
+.is-phone .plain-calendar .pc-view-button,
+.is-phone .plain-calendar .pc-show-button,
+.is-phone .plain-calendar .pc-show-option,
+.is-phone .plain-calendar .pc-day-note-toggle,
+.is-phone .plain-calendar .pc-selected-heading,
+.is-phone .plain-calendar .pc-year-month-name,
+.is-phone .plain-calendar .pc-week-header {
+	min-height: 44px;
+}
+
+.is-phone .plain-calendar .pc-items .pc-note {
+	min-height: 44px;
+}
+
+.is-phone .plain-calendar .pc-view-button {
+	flex: 1;
+	text-align: center;
+}
+
+/* Obsidian draws tooltips outside the calendar and centers their text. */
+
+.tooltip.plain-calendar-tooltip {
+	text-align: start;
+}
