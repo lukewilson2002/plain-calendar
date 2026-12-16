@@ -71,7 +71,7 @@ const RENDERERS: Record<ViewMode, (el: HTMLElement, ctx: RenderContext) => void>
 	day: renderDay,
 };
 
-const VIEW_LABELS: Record<ViewMode, string> = { year: 'Year', month: 'Month', week: 'Week', day: 'Day' };
+export const VIEW_LABELS: Record<ViewMode, string> = { year: 'Year', month: 'Month', week: 'Week', day: 'Day' };
 
 /**
  * The calendar's toolbar and views, shared by every host.
@@ -124,6 +124,16 @@ export class Calendar extends Component implements HoverParent {
 		this.items = items;
 		this.noticeEl.setText(notice);
 		this.draw();
+	}
+
+	/** Draws the same notes again, such as after the first day of the week changes. */
+	redraw(): void {
+		this.draw();
+	}
+
+	/** The day that Day view shows. In the other views, it is the day the view is centred on. */
+	get currentDate(): Moment {
+		return this.date;
 	}
 
 	private buildToolbar(parent: HTMLElement): HTMLElement {

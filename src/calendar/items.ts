@@ -7,18 +7,24 @@ const MAX_TITLES_IN_TOOLTIP = 10;
 /** Two rows of three. */
 const MAX_DOTS = 6;
 
-/** Lists notes by title, with any property lines underneath. `renderExtra` can add more under those. */
+/**
+ * Lists notes by title, with any property lines underneath. `renderExtra` can add more under those.
+ * Notes in the same group must be next to each other.
+ */
 export function renderItemList(
 	parent: HTMLElement, items: CalendarItem[], key: string, ctx: RenderContext,
 	renderExtra?: (row: HTMLElement, item: CalendarItem) => void,
 ): void {
 	const list = parent.createDiv('pc-items');
+	let group: string | undefined;
 	for (const item of items) {
+		if (item.group !== group) {
+			group = item.group;
+			list.createDiv({ cls: 'pc-group-heading', text: group });
+		}
 		const row = list.createDiv('pc-item');
 		ctx.noteButton(row, item, `note:${key}:${item.file.path}`);
-		for (const property of item.properties ?? []) {
-			row.createDiv({ cls: 'pc-item-property', text: property });
-		}
+		renderProperties(row, item.properties);
 		renderExtra?.(row, item);
 	}
 }
@@ -27,6 +33,10 @@ export function renderItemList(
 export function renderDots(parent: HTMLElement, noteCount: number): void {
 	const dots = parent.createSpan('pc-dots');
 	for (let i = 0; i < Math.min(noteCount, MAX_DOTS); i++) dots.createSpan('pc-dot');
+}
+
+export function renderProperties(parent: HTMLElement, properties: string[] = []): void {
+	for (const text of properties) parent.createDiv({ cls: 'pc-item-property', text });
 }
 
 /** Marks today with a class for the accent color and with `aria-current` for screen readers. */

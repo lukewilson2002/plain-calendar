@@ -4,6 +4,10 @@
 	padding: 0;
 }
 
+.plain-calendar-bases {
+	height: 100%;
+}
+
 /* The outer element is the size container, so the layout follows the calendar's own width, not the screen's. */
 .plain-calendar {
 	container: plain-calendar / inline-size;
@@ -227,8 +231,21 @@
 }
 
 .plain-calendar .pc-item-property {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
+}
+
+.plain-calendar .pc-group-heading {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+.plain-calendar .pc-item + .pc-group-heading {
+	margin-top: var(--size-4-2);
 }
 
 /* Month */
@@ -281,8 +298,13 @@
 .plain-calendar .pc-cell-items {
 	display: flex;
 	flex-direction: column;
-	gap: var(--size-2-1);
+	gap: var(--size-4-1);
 	min-width: 0;
+	line-height: var(--line-height-tight);
+}
+
+.plain-calendar .pc-cell-items .pc-item-property {
+	font-size: 0.9em;
 }
 
 .plain-calendar .pc-more {

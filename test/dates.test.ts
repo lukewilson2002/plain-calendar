@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { moment } from 'obsidian';
 import type { Moment } from 'moment';
-import { dayKey, dayKeyOfTime, monthWeeks, periodTitle, startOfWeek, stepDate, weekDays } from '../src/dates';
+import { dayKey, dayKeyOfTime, monthWeeks, parseDateText, periodTitle, startOfWeek, stepDate, weekDays } from '../src/dates';
 
 const keys = (days: Moment[]) => days.map(dayKey);
 
@@ -89,4 +89,13 @@ test('day keys use the same digits in every language', () => {
 	const day = moment([2026, 11, 8]).locale('test-numerals');
 	assert.equal(day.format('YYYY-MM-DD'), '####-##-##');
 	assert.equal(dayKey(day), '2026-12-08');
+});
+
+test('dates and times as Obsidian writes them', () => {
+	assert.deepEqual(parseDateText('2026-12-20'), { day: '2026-12-20', label: 'Dec 20, 2026' });
+	assert.deepEqual(parseDateText('2026-12-08T14:30:00'), { day: '2026-12-08', time: '2:30 PM', label: 'Dec 8, 2026, 2:30 PM' });
+	assert.deepEqual(parseDateText('2026-12-08T23:30'), { day: '2026-12-08', time: '11:30 PM', label: 'Dec 8, 2026, 11:30 PM' });
+	assert.equal(parseDateText('next spring'), null);
+	assert.equal(parseDateText('null'), null);
+	assert.equal(parseDateText('2026-02-30'), null);
 });

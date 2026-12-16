@@ -11,8 +11,12 @@ export interface CalendarItem {
 	title: string;
 	/** A timestamp in milliseconds. If set, the note is listed in time order after the daily note. */
 	time?: number;
-	/** Extra lines shown under the title. */
+	/** Extra lines shown under the title in lists. */
 	properties?: string[];
+	/** Extra lines shown under the title in Month's wide grid. */
+	cellProperties?: string[];
+	/** A heading shown above the first note of each group in lists. */
+	group?: string;
 	/** If true, the note is listed first; Day view shows its body. */
 	isDailyNote?: boolean;
 }

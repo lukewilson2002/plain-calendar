@@ -70,3 +70,17 @@ export function periodTitle(date: Moment, view: ViewMode, firstDay: number, shor
 		}
 	}
 }
+
+/**
+ * Reads a date written as Bases gives it: `YYYY-MM-DD`, or a local date and time.
+ * `time` and `label` are formatted for the user's language. Returns null if the text isn't a date.
+ */
+export function parseDateText(text: string): { day: string; time?: string; label: string } | null {
+	const date = moment(text, ['YYYY-MM-DD', 'YYYY-MM-DDTHH:mm:ss', 'YYYY-MM-DDTHH:mm'], true);
+	if (!date.isValid()) return null;
+	const day = dayKey(date);
+	const label = date.format('ll');
+	if (!text.includes('T')) return { day, label };
+	const time = date.format('LT');
+	return { day, time, label: `${label}, ${time}` };
+}

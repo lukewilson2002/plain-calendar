@@ -1,11 +1,15 @@
 import { Plugin } from 'obsidian';
 import type { WorkspaceLeaf } from 'obsidian';
 import { CalendarTab, VIEW_TYPE_CALENDAR, isSideLeaf } from './CalendarTab';
+import { registerCalendarBasesView } from './CalendarBasesView';
+import type { Calendar } from './calendar/Calendar';
 import { PlainCalendarSettingTab, normalizeSettings } from './settings';
 import type { PlainCalendarSettings } from './settings';
 
 export default class PlainCalendarPlugin extends Plugin {
 	settings!: PlainCalendarSettings;
+	/** The calendars in open Bases. */
+	readonly basesCalendars = new Set<Calendar>();
 
 	async onload(): Promise<void> {
 		this.settings = normalizeSettings(await this.loadData());
@@ -20,6 +24,7 @@ export default class PlainCalendarPlugin extends Plugin {
 		});
 		this.app.workspace.onLayoutReady(() => void this.addSidebarOnce());
 		this.addSettingTab(new PlainCalendarSettingTab(this.app, this));
+		registerCalendarBasesView(this);
 	}
 
 	/** Obsidian calls this when a sync changes the saved settings, so a later save here doesn't undo them. */
@@ -37,6 +42,7 @@ export default class PlainCalendarPlugin extends Plugin {
 		for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_CALENDAR)) {
 			if (leaf.view instanceof CalendarTab) leaf.view.refresh();
 		}
+		for (const calendar of this.basesCalendars) calendar.redraw();
 	}
 
 	/** Reveals a calendar in the main area, or opens one there. Sidebar calendars are left alone. */
