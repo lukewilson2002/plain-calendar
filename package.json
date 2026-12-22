@@ -1,6 +1,6 @@
 {
 	"name": "plain-calendar",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Year, month, week and day calendar for Obsidian notes and Bases.",
 	"type": "module",
 	"scripts": {

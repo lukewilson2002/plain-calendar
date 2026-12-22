@@ -1,7 +1,7 @@
 {
 	"id": "plain-calendar",
 	"name": "Plain Calendar",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.13.0",
 	"description": "Browse daily notes and other notes by date in year, month, week and day views, with a calendar layout for Bases.",
 	"author": "Luke Wilson",
