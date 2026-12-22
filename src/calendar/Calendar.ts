@@ -1,8 +1,9 @@
-import { Component, Keymap, moment, setIcon } from 'obsidian';
+import { Component, Keymap, setIcon } from 'obsidian';
 import type { App, HoverParent, HoverPopover, TFile } from 'obsidian';
 import type { Moment } from 'moment';
 import { VIEW_MODES, dayKey, periodTitle, stepDate } from '../dates';
 import type { ViewMode } from '../dates';
+import { moment } from '../moment';
 import type { CalendarItem, DayItems } from '../noteSources';
 import type { Mention } from './excerpt';
 import { renderYear } from './year';
@@ -138,22 +139,20 @@ export class Calendar extends Component implements HoverParent {
 
 	private buildToolbar(parent: HTMLElement): HTMLElement {
 		const toolbar = parent.createDiv('pc-toolbar');
-		const top = toolbar.createDiv('pc-toolbar-row');
-		const title = top.createDiv('pc-title');
-		const nav = top.createDiv('pc-nav');
+		const title = toolbar.createDiv('pc-title');
+		const nav = toolbar.createDiv('pc-nav');
 		this.iconButton(nav, 'chevron-left', 'Previous', () => this.show(this.view, stepDate(this.date, this.view, -1)));
 		nav.createEl('button', { cls: 'pc-plain pc-today', text: 'Today' })
 			.addEventListener('click', () => this.show(this.view, moment().startOf('day'), true));
 		this.iconButton(nav, 'chevron-right', 'Next', () => this.show(this.view, stepDate(this.date, this.view, 1)));
 
-		const bottom = toolbar.createDiv('pc-toolbar-row');
-		const views = bottom.createDiv({ cls: 'pc-views', attr: { role: 'group', 'aria-label': 'View' } });
+		const views = toolbar.createDiv({ cls: 'pc-views', attr: { role: 'group', 'aria-label': 'View' } });
 		for (const view of VIEW_MODES) {
 			const button = views.createEl('button', { cls: 'pc-plain pc-view-button', text: VIEW_LABELS[view] });
 			button.addEventListener('click', () => this.show(view, this.date));
 			this.viewButtons.set(view, button);
 		}
-		this.host.renderToolbarExtras?.(bottom.createDiv('pc-toolbar-extras'));
+		this.host.renderToolbarExtras?.(toolbar.createDiv('pc-toolbar-extras'));
 		return title;
 	}
 

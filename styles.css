@@ -52,13 +52,7 @@
 	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-/* Wide: one row of title, views, Previous / Today / Next, then Show. Narrow: the two rows as built. */
-.plain-calendar .pc-toolbar-row {
-	display: contents;
-	align-items: center;
-	gap: var(--size-4-2);
-}
-
+/* Wide: one row, with the views placed before Previous / Today / Next. */
 .plain-calendar .pc-views {
 	order: 1;
 }
@@ -514,16 +508,26 @@
 	}
 
 	.plain-calendar .pc-toolbar {
-		flex-direction: column;
-		align-items: stretch;
+		display: grid;
+		grid-template:
+			'title nav nav'
+			'views views extras' / 1fr auto auto;
 	}
 
-	.plain-calendar .pc-toolbar-row {
-		display: flex;
+	.plain-calendar .pc-title {
+		grid-area: title;
+	}
+
+	.plain-calendar .pc-nav {
+		grid-area: nav;
 	}
 
 	.plain-calendar .pc-views {
-		flex: 1;
+		grid-area: views;
+	}
+
+	.plain-calendar .pc-toolbar-extras {
+		grid-area: extras;
 	}
 
 	.plain-calendar .pc-title-long {

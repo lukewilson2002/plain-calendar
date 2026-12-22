@@ -1,7 +1,8 @@
-import { PluginSettingTab, moment } from 'obsidian';
+import { PluginSettingTab } from 'obsidian';
 import type { App, SettingDefinitionItem } from 'obsidian';
 import { VIEW_MODES } from './dates';
 import type { ViewMode } from './dates';
+import { moment } from './moment';
 import type { ShowChoices } from './noteSources';
 import type PlainCalendarPlugin from './main';
 

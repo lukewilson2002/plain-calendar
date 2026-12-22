@@ -1,5 +1,5 @@
-import { moment } from 'obsidian';
 import { dayKey, monthWeeks, weekdayNames } from '../dates';
+import { moment } from '../moment';
 import type { RenderContext } from './Calendar';
 import { describeDay, markToday, renderDots } from './items';
 

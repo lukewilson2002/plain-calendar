@@ -11,7 +11,7 @@
 		"verbatimModuleSyntax": true,
 		"erasableSyntaxOnly": true,
 		"skipLibCheck": true,
-		"allowSyntheticDefaultImports": true,
+		"esModuleInterop": true,
 		"lib": ["ES2021", "DOM"]
 	},
 	"include": ["src/**/*.ts", "test/**/*.ts"]

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { moment } from 'obsidian';
+import { moment } from '../src/moment';
 import {
 	dailyNoteDay, dailyNotePath, fillTemplate, linkedDay, parentFolders, parseDailyNoteSettings, parseTemplateFormats, stripFrontmatter,
 } from '../src/dailyNotes';

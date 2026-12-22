@@ -1,9 +1,10 @@
-import { getAllTags, moment } from 'obsidian';
+import { getAllTags } from 'obsidian';
 import type { App, CachedMetadata, TFile } from 'obsidian';
 import type { Mention } from './calendar/excerpt';
 import { dayKey, dayKeyOfTime } from './dates';
 import { dailyNoteDay, linkedDay } from './dailyNotes';
 import type { DailyNoteSettings } from './dailyNotes';
+import { moment } from './moment';
 
 /** One note on one day of the calendar. */
 export interface CalendarItem {

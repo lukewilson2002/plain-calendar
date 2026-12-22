@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { moment } from 'obsidian';
 import type { Moment } from 'moment';
 import { dayKey, dayKeyOfTime, monthWeeks, parseDateText, periodTitle, startOfWeek, stepDate, weekDays } from '../src/dates';
+import { moment } from '../src/moment';
 
 const keys = (days: Moment[]) => days.map(dayKey);
 

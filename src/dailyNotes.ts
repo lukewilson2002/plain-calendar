@@ -1,7 +1,8 @@
-import { moment, normalizePath } from 'obsidian';
+import { normalizePath } from 'obsidian';
 import type { App, TFile } from 'obsidian';
 import type { Moment } from 'moment';
 import { dayKey } from './dates';
+import { moment } from './moment';
 
 /** The core Daily notes plugin's settings. */
 export interface DailyNoteSettings {

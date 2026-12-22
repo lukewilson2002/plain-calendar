@@ -1,5 +1,5 @@
-import { moment } from 'obsidian';
 import type { Moment } from 'moment';
+import { moment } from './moment';
 
 export type ViewMode = 'year' | 'month' | 'week' | 'day';
 
